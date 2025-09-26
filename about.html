@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midterm Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* --- Carousel --- */
+    .carousel {
+      position: relative;
+      max-width: 600px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .carousel img {
+      width: 100%;
+      display: none;
+    }
+    .carousel img.active {
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      border-radius: 50%;
+    }
+    .carousel-btn.left { left: 10px; }
+    .carousel-btn.right { right: 10px; }
+
+    /* --- Visitor Counter --- */
+    .visitor-counter {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <svg width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="30" cy="30" r="28" fill="green" stroke="black" stroke-width="2"/>
+          <text x="50%" y="50%" text-anchor="middle" dy=".3em" font-size="18" fill="white">LOGO</text>
+        </svg>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#top">Top</a></li>
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#palestine">Palestine</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#footer">Bottom</a></li>
+      </ul>
+    </nav>
+  </header>
+
+<a href="index.html">go back</a>
+
+  <!-- Introduction Section -->
+  <section id="intro" class="intro">
+    <h1>Gaza</h1>
+    <p>Gaza Strip – A small Mediterranean coastal area with over 2 million people, very densely populated, under blockade, and a central point of the Palestine–Israel conflict.</p>
+  </section>
+
+  <!-- ✅ Carousel Section -->
+  <section class="carousel">
+    <button class="carousel-btn left">&#10094;</button>
+    <img src="https://cdn.getyourguide.com/img/location/5280ec341fd4a-wide.jpeg/99.jpg" class="active" alt="Bethlehem">
+    <img src="https://hebronfund.org/wp-content/uploads/2019/07/tower-of-david.jpg" alt="Hebron">
+    <img src="https://cdn.britannica.com/05/182005-050-032BE428/Jericho-West-Bank.jpg" alt="Jericho">
+    <button class="carousel-btn right">&#10095;</button>
+  </section>
+
+  <!-- Palestine Cards Section -->
+  <section id="palestine" class="cards">
+    <h2>Palestine Governorates</h2>
+    <div class="card-container">
+      <!-- (Cards เดิม) -->
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <label>Name: <input type="text" name="name" required></label><br>
+      <label>Subject: <input type="text" name="subject" required></label><br>
+      <label>Phone: <input type="number" name="phone" required></label><br>
+      <label>Email: <input type="email" name="email" pattern="[a-zA-Z0-9._%+-]+@ftu\.ac\.th" required></label><br>
+      <label>Secret Word:
+        <input type="password" name="secret" required
+          pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}">
+      </label><br>
+      <label>Message:<br><textarea name="message" required></textarea></label><br>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- ✅ Visitor Counter -->
+  <div class="visitor-counter">
+    Website Visitors: <span id="visitorCount">0</span>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <p>&copy; 2025 Midterm Challenge. All rights reserved.</p>
+  </footer>
+
+  <!-- Go to Top Button -->
+  <button onclick="window.scrollTo({top: 0, behavior: 'smooth'});" class="go-top">⬆ Top</button>
+
+  <!-- ✅ JavaScript -->
+  <script>
+    // --- Carousel ---
+    const images = document.querySelectorAll(".carousel img");
+    const prevBtn = document.querySelector(".carousel-btn.left");
+    const nextBtn = document.querySelector(".carousel-btn.right");
+    let index = 0;
+
+    function showSlide(i) {
+      images.forEach((img, idx) => {
+        img.classList.toggle("active", idx === i);
+      });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      index = (index - 1 + images.length) % images.length;
+      showSlide(index);
+    });
+    nextBtn.addEventListener("click", () => {
+      index = (index + 1) % images.length;
+      showSlide(index);
+    });
+
+    // --- Visitor Counter (localStorage simulation) ---
+    let count = localStorage.getItem("visitorCount") || 0;
+    count++;
+    localStorage.setItem("visitorCount", count);
+    document.getElementById("visitorCount").textContent = count;
+  </script>
+</body>
+</html>
+
